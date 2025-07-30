@@ -40,7 +40,7 @@ export interface AppointmentDetails {
   providedIn: 'root'
 })
 export class AIVoiceService {
-  private apiUrl = 'http://localhost:8000/api';
+  private apiUrl = '/api';
   
   // Observables pour l'état du service IA
   private isProcessingSubject = new BehaviorSubject<boolean>(false);

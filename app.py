@@ -12,8 +12,10 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
-# Database configuration - Using SQLite for stability in development
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///secretaire_medicale.db'
+# Database configuration - Using existing SQLite database
+import os
+db_path = os.path.join(os.getcwd(), 'instance', 'secretaire_medicale.db')
+app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 # Initialize extensions
@@ -140,8 +142,8 @@ def get_appointments():
                 'patient_nom': patient.nom if patient else 'Inconnu',
                 'patient_prenom': patient.prenom if patient else 'Inconnu',
                 'patient_telephone': patient.telephone if patient else '',
-                'date_rdv': rdv.date_rdv.isoformat() if rdv.date_rdv else None,
-                'heure_rdv': rdv.heure_rdv,
+                'date_rdv': rdv.date_rdv.strftime('%Y-%m-%d') if rdv.date_rdv else None,
+                'heure_rdv': rdv.date_rdv.strftime('%H:%M') if rdv.date_rdv else None,
                 'motif': rdv.motif,
                 'statut': rdv.statut,
                 'created_at': rdv.created_at.isoformat() if rdv.created_at else None

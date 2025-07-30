@@ -27,16 +27,26 @@ class RendezVous(db.Model):
     
     id = db.Column(db.Integer, primary_key=True)
     patient_id = db.Column(db.Integer, db.ForeignKey('patients.id'), nullable=False)
-    date_rdv = db.Column(db.Date, nullable=False)
-    heure_rdv = db.Column(db.String(10), nullable=False)
-    motif = db.Column(db.Text)
-    statut = db.Column(db.String(20), default='planifié')  # planifié, confirmé, annulé, terminé
+    medecin_id = db.Column(db.Integer, db.ForeignKey('medecins.id'), nullable=False)
+    date_rdv = db.Column(db.DateTime, nullable=False)
+    duree = db.Column(db.Integer)  # durée en minutes
+    motif = db.Column(db.String(255))
+    statut = db.Column(db.String(50))
     notes = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
+    # Champs de paiement
+    statut_paiement = db.Column(db.String(20), default='en_attente')
+    mode_paiement = db.Column(db.String(20))
+    montant = db.Column(db.Numeric(10,2), default=50.00)
+    date_paiement = db.Column(db.DateTime)
+    reference_paiement = db.Column(db.String(100))
+    details_paiement = db.Column(db.Text)
+    paiement_confirme = db.Column(db.Boolean, default=False)
+    
     def __repr__(self):
-        return f'<RendezVous {self.date_rdv} {self.heure_rdv}>'
+        return f'<RendezVous {self.date_rdv}>'
 
 class Medecin(db.Model):
     __tablename__ = 'medecins'

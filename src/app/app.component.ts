@@ -31,7 +31,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   currentTime = new Date();
   displayedColumns: string[] = ['date', 'time', 'patient', 'reason', 'status'];
   private recognition: any;
-  private apiUrl = 'http://172.31.93.2:8000/api';
+  private apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 

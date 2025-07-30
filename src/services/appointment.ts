@@ -33,7 +33,7 @@ export interface CreateAppointmentRequest {
   providedIn: 'root'
 })
 export class AppointmentService {
-  private readonly apiUrl = 'http://localhost:8000/api';
+  private readonly apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 

@@ -15,7 +15,7 @@ export class AppointmentFormComponent {
   isSubmitting = false;
   successMessage = '';
   errorMessage = '';
-  private apiUrl = 'http://172.31.93.2:8000/api';
+  private apiUrl = '/api';
 
   constructor(
     private formBuilder: FormBuilder,
