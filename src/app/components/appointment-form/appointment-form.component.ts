@@ -1,13 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-appointment-form',
   templateUrl: './appointment-form.component.html',
-  styleUrls: ['./appointment-form.component.css']
+  styleUrls: ['./appointment-form.component.css'],
+  standalone: false
 })
 export class AppointmentFormComponent {
+  @Output() appointmentCreated = new EventEmitter<void>();
+  
   appointmentForm: FormGroup;
   isSubmitting = false;
   successMessage = '';
@@ -42,11 +45,7 @@ export class AppointmentFormComponent {
           this.successMessage = `Rendez-vous créé avec succès (ID: ${response.appointment_id})`;
           this.appointmentForm.reset();
           this.isSubmitting = false;
-          
-          // Déclencher un événement pour rafraîchir la liste
-          setTimeout(() => {
-            window.location.reload();
-          }, 2000);
+          this.appointmentCreated.emit();
         },
         error: (error) => {
           console.error('Erreur lors de la création:', error);

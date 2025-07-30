@@ -1,8 +1,9 @@
-.app-container {
-  max-width: 1200px;
+.container {
+  max-width: 1400px;
   margin: 0 auto;
   padding: 20px;
-  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 .header {
@@ -10,196 +11,242 @@
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   padding: 30px;
-  border-radius: 10px;
+  border-radius: 15px;
   margin-bottom: 30px;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
 }
 
 .header h1 {
-  margin: 0;
-  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  font-size: 2.5em;
+  font-weight: 300;
 }
 
-.header p {
-  margin: 10px 0 0 0;
-  font-size: 1.2rem;
+.current-time {
+  font-size: 1.1em;
   opacity: 0.9;
+  font-weight: 300;
 }
 
 .main-content {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  overflow: hidden;
 }
 
-.interface-section {
+/* Styles pour les onglets */
+::ng-deep .mat-mdc-tab-group {
+  background: white;
+}
+
+::ng-deep .mat-mdc-tab-header {
   background: #f8f9fa;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #e9ecef;
 }
 
-.interface-section h2 {
-  margin-top: 0;
-  color: #333;
+.tab-content {
+  padding: 30px;
+  min-height: 500px;
+}
+
+/* Styles pour la recherche */
+.search-card {
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-card .mat-mdc-card-content {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 300px;
+}
+
+.refresh-btn {
+  height: 56px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+/* Styles pour les cartes de rendez-vous */
+.appointments-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.appointments-table {
+  width: 100%;
+  background: white;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  background: #f8f9fa;
+  color: #495057;
+  font-weight: 600;
+  border-bottom: 2px solid #667eea;
+}
+
+::ng-deep .mat-mdc-cell {
+  padding: 16px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background-color: #f8f9fa;
+}
+
+/* Styles pour l'interface vocale */
+.voice-card {
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+::ng-deep .voice-card .mat-mdc-card-header-text {
+  color: white;
 }
 
 .voice-controls {
-  text-align: center;
-  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
 }
 
-.voice-button {
-  background: #28a745;
-  color: white;
-  border: none;
-  padding: 15px 30px;
-  font-size: 1.2rem;
-  border-radius: 25px;
-  cursor: pointer;
+.voice-controls button {
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.3);
   transition: all 0.3s ease;
 }
 
-.voice-button:hover {
-  background: #218838;
-  transform: translateY(-2px);
+.voice-controls button:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
 }
 
-.voice-button.listening {
-  background: #dc3545;
-  animation: pulse 1.5s infinite;
+.voice-controls button.listening {
+  background: #ff4757;
+  border-color: #ff4757;
+  animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(255, 71, 87, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
 }
 
-.status {
-  text-align: center;
-  margin: 15px 0;
-  color: #007bff;
-  font-weight: bold;
+.voice-status {
+  color: rgba(255,255,255,0.9);
+  font-size: 1.1em;
+  margin: 0;
 }
 
-.transcript-section, .response-section {
-  margin: 20px 0;
-  padding: 15px;
-  background: white;
-  border-radius: 8px;
-  border-left: 4px solid #007bff;
-}
-
-.transcript-section h3, .response-section h3 {
-  margin-top: 0;
-  color: #333;
-  font-size: 1.1rem;
-}
-
-.transcript, .response {
-  background: #f8f9fa;
-  padding: 10px;
-  border-radius: 5px;
-  font-style: italic;
-}
-
-.appointments-section {
-  background: white;
-  padding: 25px;
+.transcription, .ai-response {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
   border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.appointments-section h2 {
-  margin-top: 0;
-  color: #333;
+  backdrop-filter: blur(10px);
 }
 
 .loading {
-  text-align: center;
-  padding: 50px;
-  font-size: 1.2rem;
-  color: #666;
-}
-
-.appointment-card {
-  background: #f8f9fa;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
   padding: 20px;
-  margin-bottom: 15px;
-  transition: transform 0.2s ease;
+  color: #667eea;
 }
 
-.appointment-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+/* Styles pour les états de chargement */
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: #667eea;
 }
 
-.patient-info h3 {
-  margin: 0 0 15px 0;
-  color: #333;
-  font-size: 1.3rem;
-}
-
-.appointment-details p {
-  margin: 8px 0;
-  color: #555;
-}
-
-.status-confirmé {
-  background: #28a745;
-  color: white;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: bold;
-}
-
-.status-planifié {
-  background: #ffc107;
-  color: #212529;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: bold;
-}
-
-.status-annulé {
-  background: #dc3545;
-  color: white;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: bold;
+.loading-center p {
+  margin-top: 20px;
+  font-size: 1.1em;
 }
 
 .no-appointments {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: #6c757d;
   text-align: center;
-  padding: 50px;
-  color: #666;
 }
 
-.no-appointments button {
-  background: #007bff;
+.no-appointments mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  color: #dee2e6;
+}
+
+/* Styles pour les puces de statut */
+::ng-deep .mat-mdc-chip.mat-primary {
+  background-color: #667eea;
   color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-top: 15px;
 }
 
-.no-appointments button:hover {
-  background: #0056b3;
+::ng-deep .mat-mdc-chip.mat-accent {
+  background-color: #28a745;
+  color: white;
 }
 
+::ng-deep .mat-mdc-chip.mat-warn {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-  .main-content {
-    grid-template-columns: 1fr;
+  .container {
+    padding: 10px;
+  }
+  
+  .tab-content {
+    padding: 20px 15px;
+  }
+  
+  .search-card .mat-mdc-card-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .search-field {
+    min-width: 100%;
   }
   
   .header h1 {
-    font-size: 2rem;
+    font-size: 2em;
+  }
+  
+  .voice-controls {
+    padding: 20px;
+  }
+  
+  .voice-controls button {
+    width: 60px;
+    height: 60px;
   }
 }

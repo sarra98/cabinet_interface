@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 interface Appointment {
   id: number;
   patient_nom: string;
   patient_prenom: string;
+  patient_telephone?: string;
   date_rdv: string;
   heure_rdv: string;
   motif: string;
@@ -17,13 +18,18 @@ interface Appointment {
   styleUrls: ['./app.component.css'],
   standalone: false
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit {
   title = 'Secrétaire Médicale Virtuelle';
   isListening = false;
   transcript = '';
+  transcription = '';
   aiResponse = '';
   loading = false;
   appointments: Appointment[] = [];
+  filteredAppointments: Appointment[] = [];
+  searchTerm = '';
+  currentTime = new Date();
+  displayedColumns: string[] = ['date', 'time', 'patient', 'reason', 'status'];
   private recognition: any;
   private apiUrl = 'http://172.31.93.2:8000/api';
 
@@ -43,6 +49,7 @@ export class AppComponent implements OnInit {
 
       this.recognition.onresult = (event: any) => {
         this.transcript = event.results[0][0].transcript;
+        this.transcription = this.transcript;
         console.log('Transcript:', this.transcript);
         this.processVoiceCommand(this.transcript);
       };
@@ -84,6 +91,7 @@ export class AppComponent implements OnInit {
     this.http.get<{appointments: Appointment[], total: number}>(`${this.apiUrl}/appointments`).subscribe({
       next: (response) => {
         this.appointments = response.appointments;
+        this.filteredAppointments = response.appointments;
         this.loading = false;
       },
       error: (error) => {
@@ -91,5 +99,42 @@ export class AppComponent implements OnInit {
         this.loading = false;
       }
     });
+  }
+
+  ngAfterViewInit() {
+    // Mettre à jour l'heure toutes les secondes
+    setInterval(() => {
+      this.currentTime = new Date();
+    }, 1000);
+  }
+
+  filterAppointments() {
+    if (!this.searchTerm.trim()) {
+      this.filteredAppointments = this.appointments;
+    } else {
+      const term = this.searchTerm.toLowerCase();
+      this.filteredAppointments = this.appointments.filter(appointment =>
+        appointment.patient_nom.toLowerCase().includes(term) ||
+        appointment.patient_prenom.toLowerCase().includes(term) ||
+        appointment.patient_telephone?.toLowerCase().includes(term) ||
+        appointment.motif.toLowerCase().includes(term)
+      );
+    }
+  }
+
+  onAppointmentCreated() {
+    // Rafraîchir la liste des rendez-vous après création
+    this.loadAppointments();
+  }
+
+  getStatusColor(status: string): string {
+    switch (status.toLowerCase()) {
+      case 'planifié': return 'primary';
+      case 'confirmé': return 'accent';
+      case 'en_cours': return 'warn';
+      case 'terminé': return '';
+      case 'annulé': return 'warn';
+      default: return '';
+    }
   }
 }
