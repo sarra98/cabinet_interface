@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AppointmentService, Appointment } from '../../services/appointment.service';
+import { AppointmentService, AppointmentData } from '../../../services/appointment';
 
 @Component({
   selector: 'app-appointment-list',
@@ -7,7 +7,7 @@ import { AppointmentService, Appointment } from '../../services/appointment.serv
   styleUrls: ['./appointment-list.component.css']
 })
 export class AppointmentListComponent implements OnInit {
-  appointments: Appointment[] = [];
+  appointments: AppointmentData[] = [];
   loading = false;
   displayedColumns: string[] = ['patient', 'date', 'heure', 'motif', 'statut'];
 

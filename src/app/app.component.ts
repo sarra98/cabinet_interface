@@ -25,7 +25,7 @@ export class AppComponent implements OnInit {
   loading = false;
   appointments: Appointment[] = [];
   private recognition: any;
-  private apiUrl = 'http://localhost:8000/api';
+  private apiUrl = 'http://172.31.93.2:8000/api';
 
   constructor(private http: HttpClient) {}
 
