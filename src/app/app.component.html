@@ -1,0 +1,58 @@
+<div class="app-container">
+  <header class="header">
+    <h1>🏥 Secrétaire Médicale Virtuelle</h1>
+    <p>Assistant IA pour la gestion des rendez-vous</p>
+  </header>
+
+  <main class="main-content">
+    <div class="interface-section">
+      <h2>🎤 Interface Vocale</h2>
+      <div class="voice-controls">
+        <button 
+          class="voice-button"
+          [class.listening]="isListening"
+          (click)="toggleListening()">
+          {{ isListening ? '🔴 Arrêter' : '🎤 Écouter' }}
+        </button>
+      </div>
+      
+      <div class="status" *ngIf="isListening">
+        <p>🎯 En écoute...</p>
+      </div>
+
+      <div class="transcript-section" *ngIf="transcript">
+        <h3>Votre commande :</h3>
+        <div class="transcript">{{ transcript }}</div>
+      </div>
+
+      <div class="response-section" *ngIf="aiResponse">
+        <h3>Réponse :</h3>
+        <div class="response">{{ aiResponse }}</div>
+      </div>
+    </div>
+
+    <div class="appointments-section">
+      <h2>📅 Rendez-vous</h2>
+      <div class="loading" *ngIf="loading">Chargement...</div>
+      
+      <div class="appointments-list" *ngIf="!loading">
+        <div class="appointment-card" *ngFor="let appointment of appointments">
+          <div class="patient-info">
+            <h3>{{ appointment.patient_prenom }} {{ appointment.patient_nom }}</h3>
+          </div>
+          <div class="appointment-details">
+            <p><strong>Date :</strong> {{ appointment.date_rdv }}</p>
+            <p><strong>Heure :</strong> {{ appointment.heure_rdv }}</p>
+            <p><strong>Motif :</strong> {{ appointment.motif }}</p>
+            <p><strong>Statut :</strong> <span [class]="'status-' + appointment.statut">{{ appointment.statut }}</span></p>
+          </div>
+        </div>
+        
+        <div class="no-appointments" *ngIf="appointments.length === 0">
+          <p>Aucun rendez-vous trouvé</p>
+          <button (click)="loadAppointments()">Actualiser</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,41 @@
+<div class="voice-interface-container">
+  <mat-card class="voice-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>mic</mat-icon>
+        Interface Vocale
+      </mat-card-title>
+      <mat-card-subtitle>
+        Parlez pour interagir avec l'assistant
+      </mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="voice-controls">
+        <button 
+          mat-raised-button 
+          [color]="isListening ? 'warn' : 'primary'"
+          (click)="toggleListening()"
+          class="voice-button">
+          <mat-icon>{{ isListening ? 'mic_off' : 'mic' }}</mat-icon>
+          {{ isListening ? 'Arrêter' : 'Écouter' }}
+        </button>
+      </div>
+
+      <div class="voice-status" *ngIf="isListening">
+        <mat-progress-spinner diameter="40"></mat-progress-spinner>
+        <p>En écoute...</p>
+      </div>
+
+      <div class="transcript-container" *ngIf="transcript">
+        <h4>Votre commande :</h4>
+        <div class="transcript">{{ transcript }}</div>
+      </div>
+
+      <div class="response-container" *ngIf="aiResponse">
+        <h4>Réponse :</h4>
+        <div class="response">{{ aiResponse }}</div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

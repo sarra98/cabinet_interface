@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Secrétaire Médicale Virtuelle</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interface de secrétaire médicale virtuelle avec reconnaissance vocale">
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231976d2'><path d='M19 8h-2v3h-3v2h3v3h2v-3h3v-2h-3V8zM4 6h5v2h2V6h1V4H4v2zm0 4h5v2h2v-2h1V8H4v2zm0 4h5v2h2v-2h1v-2H4v2z'/></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <!-- Angular Material Theme -->
+  <link href="https://cdn.jsdelivr.net/npm/@angular/material@15/prebuilt-themes/indigo-pink.css" rel="stylesheet">
+  
+  <!-- Responsive meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1976d2">
+</head>
+<body class="mat-typography">
+  <app-root>
+    <div class="app-loading">
+      <div class="loading-spinner">
+        <svg width="50" height="50" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="#1976d2" stroke-width="4" stroke-linecap="round" stroke-dasharray="31.416" stroke-dashoffset="31.416">
+            <animate attributeName="stroke-dasharray" dur="2s" values="0 31.416;15.708 15.708;0 31.416" repeatCount="indefinite"/>
+            <animate attributeName="stroke-dashoffset" dur="2s" values="0;-15.708;-31.416" repeatCount="indefinite"/>
+          </svg>
+        </div>
+        <div class="loading-text">
+          <h2>Secrétaire Médicale Virtuelle</h2>
+          <p>Chargement de l'interface...</p>
+        </div>
+      </div>
+    </div>
+  </app-root>
+
+  <style>
+    /* Loading screen styles */
+    .app-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .loading-spinner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .loading-text {
+      text-align: center;
+    }
+
+    .loading-text h2 {
+      color: #1976d2;
+      margin: 0 0 0.5rem 0;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+    }
+
+    .loading-text p {
+      color: #666;
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Hide loading screen when app is ready */
+    app-root:not(:empty) + .app-loading {
+      display: none;
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,423 @@
+/* Global styles for the medical secretary application */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap');
+
+/* CSS Variables for consistent theming */
+:root {
+  --primary-color: #1976d2;
+  --primary-light: #42a5f5;
+  --primary-dark: #1565c0;
+  --accent-color: #4caf50;
+  --accent-light: #81c784;
+  --accent-dark: #388e3c;
+  --warn-color: #f44336;
+  --warn-light: #ef5350;
+  --warn-dark: #d32f2f;
+  
+  --background-color: #fafafa;
+  --surface-color: #ffffff;
+  --card-background: #ffffff;
+  
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --text-disabled: #bdbdbd;
+  
+  --border-color: #e0e0e0;
+  --divider-color: #e0e0e0;
+  
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --shadow-3: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  
+  --border-radius: 8px;
+  --border-radius-large: 12px;
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--background-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin: 0 0 var(--spacing-md) 0;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Utility classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.m-0 { margin: 0; }
+.mt-1 { margin-top: var(--spacing-xs); }
+.mt-2 { margin-top: var(--spacing-sm); }
+.mt-3 { margin-top: var(--spacing-md); }
+.mt-4 { margin-top: var(--spacing-lg); }
+.mt-5 { margin-top: var(--spacing-xl); }
+
+.mb-1 { margin-bottom: var(--spacing-xs); }
+.mb-2 { margin-bottom: var(--spacing-sm); }
+.mb-3 { margin-bottom: var(--spacing-md); }
+.mb-4 { margin-bottom: var(--spacing-lg); }
+.mb-5 { margin-bottom: var(--spacing-xl); }
+
+.p-1 { padding: var(--spacing-xs); }
+.p-2 { padding: var(--spacing-sm); }
+.p-3 { padding: var(--spacing-md); }
+.p-4 { padding: var(--spacing-lg); }
+.p-5 { padding: var(--spacing-xl); }
+
+.d-flex { display: flex; }
+.d-block { display: block; }
+.d-inline-block { display: inline-block; }
+.d-none { display: none; }
+
+.justify-content-center { justify-content: center; }
+.justify-content-between { justify-content: space-between; }
+.justify-content-around { justify-content: space-around; }
+.align-items-center { align-items: center; }
+.align-items-start { align-items: flex-start; }
+.align-items-end { align-items: flex-end; }
+
+.w-100 { width: 100%; }
+.h-100 { height: 100%; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Angular Material customizations */
+.mat-mdc-card {
+  box-shadow: var(--shadow-1) !important;
+  border-radius: var(--border-radius-large) !important;
+}
+
+.mat-mdc-card:hover {
+  box-shadow: var(--shadow-2) !important;
+  transition: box-shadow 0.3s ease;
+}
+
+.mat-mdc-button {
+  border-radius: var(--border-radius) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.mat-mdc-raised-button {
+  box-shadow: var(--shadow-1) !important;
+}
+
+.mat-mdc-raised-button:hover {
+  box-shadow: var(--shadow-2) !important;
+}
+
+.mat-mdc-fab {
+  box-shadow: var(--shadow-2) !important;
+}
+
+.mat-mdc-fab:hover {
+  box-shadow: var(--shadow-3) !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  border-radius: var(--border-radius) !important;
+}
+
+.mat-mdc-table {
+  border-radius: var(--border-radius) !important;
+  overflow: hidden;
+}
+
+.mat-mdc-header-row {
+  background-color: #f5f5f5;
+}
+
+.mat-mdc-row:hover {
+  background-color: #f9f9f9;
+  transition: background-color 0.2s ease;
+}
+
+.mat-mdc-chip {
+  border-radius: var(--border-radius) !important;
+  font-weight: 500 !important;
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: var(--border-radius) !important;
+}
+
+/* Medical theme specific styles */
+.medical-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+  box-shadow: var(--shadow-2);
+}
+
+.medical-card {
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-1);
+  transition: all 0.3s ease;
+}
+
+.medical-card:hover {
+  box-shadow: var(--shadow-2);
+  transform: translateY(-2px);
+}
+
+.status-chip {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--border-radius);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-confirmed {
+  background-color: #e8f5e8;
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-color);
+}
+
+.status-planned {
+  background-color: #e3f2fd;
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-color);
+}
+
+.status-cancelled {
+  background-color: #ffebee;
+  color: var(--warn-dark);
+  border: 1px solid var(--warn-color);
+}
+
+.status-completed {
+  background-color: #f3e5f5;
+  color: #7b1fa2;
+  border: 1px solid #9c27b0;
+}
+
+/* Voice interface specific styles */
+.voice-active {
+  animation: voicePulse 1.5s infinite;
+}
+
+@keyframes voicePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(244, 67, 54, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 67, 54, 0);
+  }
+}
+
+.listening-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--warn-color);
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* Accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles for better accessibility */
+button:focus,
+.mat-mdc-button:focus,
+.mat-mdc-raised-button:focus,
+.mat-mdc-fab:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+input:focus,
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .mat-mdc-card {
+    box-shadow: none !important;
+    border: 1px solid var(--border-color) !important;
+  }
+  
+  .medical-header {
+    background: white !important;
+    color: black !important;
+    border-bottom: 2px solid var(--border-color) !important;
+  }
+}
+
+/* Responsive design helpers */
+@media (max-width: 1200px) {
+  .container-xl { max-width: 100%; padding: 0 var(--spacing-md); }
+}
+
+@media (max-width: 992px) {
+  .container-lg { max-width: 100%; padding: 0 var(--spacing-md); }
+  .d-lg-none { display: none !important; }
+  .d-lg-block { display: block !important; }
+}
+
+@media (max-width: 768px) {
+  .container-md { max-width: 100%; padding: 0 var(--spacing-sm); }
+  .d-md-none { display: none !important; }
+  .d-md-block { display: block !important; }
+  
+  /* Mobile-specific adjustments */
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  
+  .mat-mdc-fab {
+    width: 48px !important;
+    height: 48px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .container-sm { max-width: 100%; padding: 0 var(--spacing-sm); }
+  .d-sm-none { display: none !important; }
+  .d-sm-block { display: block !important; }
+  
+  /* Small screen optimizations */
+  body { font-size: 13px; }
+  
+  .mat-mdc-card {
+    margin: var(--spacing-sm) 0;
+  }
+  
+  .mat-mdc-button {
+    font-size: 0.875rem !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #000000;
+    --text-secondary: #000000;
+    --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-2: 0 3px 6px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #121212;
+    --surface-color: #1e1e1e;
+    --card-background: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --border-color: #404040;
+    --divider-color: #404040;
+  }
+  
+  .medical-header {
+    background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  }
+}
