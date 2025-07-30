@@ -618,6 +618,22 @@ def create_appointment():
         logger.error(f"Error creating appointment: {e}")
         return jsonify({'error': 'Erreur lors de la création du rendez-vous'}), 500
 
+@app.route('/')
+def index():
+    """Root endpoint - API information"""
+    return jsonify({
+        'message': 'API Secrétaire Médicale Virtuelle',
+        'version': '1.0.0',
+        'endpoints': {
+            'health': '/api/health',
+            'appointments': '/api/appointments',
+            'search': '/api/appointments/search',
+            'voice': '/api/voice/process',
+            'extract': '/api/voice/extract-details'
+        },
+        'status': 'running'
+    })
+
 @app.route('/api/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""
