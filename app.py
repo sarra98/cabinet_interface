@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from models import db, RendezVous, Patient
 from ai_voice_service import AIVoiceService
 import logging
@@ -12,9 +12,8 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
-# Database configuration
-database_url = os.getenv('DATABASE_URL', 'sqlite:///secretaire_medicale.db')
-app.config['SQLALCHEMY_DATABASE_URI'] = database_url
+# Database configuration - Using SQLite for stability in development
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///secretaire_medicale.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 # Initialize extensions
@@ -32,6 +31,89 @@ def create_tables():
 
 # Initialize tables
 create_tables()
+
+def create_sample_data():
+    """Create sample data for testing"""
+    try:
+        with app.app_context():
+            # Check if data already exists
+            if Patient.query.first():
+                return
+            
+            # Create sample patients
+            patients_data = [
+                {
+                    'nom': 'Dupont',
+                    'prenom': 'Marie',
+                    'telephone': '0123456789',
+                    'email': 'marie.dupont@email.com'
+                },
+                {
+                    'nom': 'Martin',
+                    'prenom': 'Pierre',
+                    'telephone': '0987654321',
+                    'email': 'pierre.martin@email.com'
+                },
+                {
+                    'nom': 'Durand',
+                    'prenom': 'Sophie',
+                    'telephone': '0567891234',
+                    'email': 'sophie.durand@email.com'
+                }
+            ]
+            
+            for patient_data in patients_data:
+                patient = Patient()
+                patient.nom = patient_data['nom']
+                patient.prenom = patient_data['prenom']
+                patient.telephone = patient_data['telephone']
+                patient.email = patient_data['email']
+                db.session.add(patient)
+            
+            db.session.commit()
+            
+            # Create sample appointments
+            appointments_data = [
+                {
+                    'patient_id': 1,
+                    'date_rdv': date.today(),
+                    'heure_rdv': '09:00',
+                    'motif': 'Consultation générale',
+                    'statut': 'planifié'
+                },
+                {
+                    'patient_id': 2,
+                    'date_rdv': date.today(),
+                    'heure_rdv': '14:30',
+                    'motif': 'Suivi médical',
+                    'statut': 'confirmé'
+                },
+                {
+                    'patient_id': 3,
+                    'date_rdv': date.today() + timedelta(days=1),
+                    'heure_rdv': '10:15',
+                    'motif': 'Examen de routine',
+                    'statut': 'planifié'
+                }
+            ]
+            
+            for rdv_data in appointments_data:
+                appointment = RendezVous()
+                appointment.patient_id = rdv_data['patient_id']
+                appointment.date_rdv = rdv_data['date_rdv']
+                appointment.heure_rdv = rdv_data['heure_rdv']
+                appointment.motif = rdv_data['motif']
+                appointment.statut = rdv_data['statut']
+                db.session.add(appointment)
+            
+            db.session.commit()
+            logger.info("Sample data created successfully")
+            
+    except Exception as e:
+        logger.error(f"Error creating sample data: {e}")
+
+# Create sample data
+create_sample_data()
 
 # Initialize AI Voice Service
 try:
