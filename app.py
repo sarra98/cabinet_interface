@@ -85,19 +85,24 @@ def search_appointments():
             return jsonify({'error': 'Requête vide'}), 400
         
         # Search logic for voice/text queries
-        appointments = db.session.query(RendezVous).join(Patient).all()
+        appointments = RendezVous.query.all()
         results = []
         
         for rdv in appointments:
+            # Get patient info separately
+            patient = Patient.query.get(rdv.patient_id) if rdv.patient_id else None
+            if not patient:
+                continue
+                
             # Search in patient names, date, time, and reason
-            searchable_text = f"{rdv.patient.nom} {rdv.patient.prenom} {rdv.motif} {rdv.heure_rdv}".lower()
+            searchable_text = f"{patient.nom} {patient.prenom} {rdv.motif} {rdv.heure_rdv}".lower()
             
             if query_text in searchable_text:
                 results.append({
                     'id': rdv.id,
-                    'patient_nom': rdv.patient.nom,
-                    'patient_prenom': rdv.patient.prenom,
-                    'patient_telephone': rdv.patient.telephone,
+                    'patient_nom': patient.nom,
+                    'patient_prenom': patient.prenom,
+                    'patient_telephone': patient.telephone,
                     'date_rdv': rdv.date_rdv.isoformat() if rdv.date_rdv else None,
                     'heure_rdv': rdv.heure_rdv,
                     'motif': rdv.motif,
@@ -222,38 +227,46 @@ def execute_ai_action(ai_response):
 def search_appointments_ai(parameters):
     """Search appointments based on AI parameters"""
     try:
-        query = db.session.query(RendezVous).join(Patient)
-        
-        # Filter by patient name
-        if parameters.get('patient_name'):
-            name_parts = parameters['patient_name'].split()
-            for part in name_parts:
-                query = query.filter(
-                    (Patient.nom.ilike(f'%{part}%')) | 
-                    (Patient.prenom.ilike(f'%{part}%'))
-                )
-        
-        # Filter by date
-        if parameters.get('date'):
-            try:
-                filter_date = datetime.strptime(parameters['date'], '%Y-%m-%d').date()
-                query = query.filter(RendezVous.date_rdv == filter_date)
-            except ValueError:
-                pass
-        
-        # Filter by time
-        if parameters.get('time'):
-            query = query.filter(RendezVous.heure_rdv.ilike(f'%{parameters["time"]}%'))
-        
-        appointments = query.all()
+        appointments = RendezVous.query.all()
         
         results = []
         for rdv in appointments:
+            # Get patient info separately
+            patient = Patient.query.get(rdv.patient_id) if rdv.patient_id else None
+            if not patient:
+                continue
+            
+            # Filter by patient name
+            if parameters.get('patient_name'):
+                name_parts = parameters['patient_name'].split()
+                name_match = False
+                for part in name_parts:
+                    if (part.lower() in patient.nom.lower() or 
+                        part.lower() in patient.prenom.lower()):
+                        name_match = True
+                        break
+                if not name_match:
+                    continue
+            
+            # Filter by date
+            if parameters.get('date'):
+                try:
+                    filter_date = datetime.strptime(parameters['date'], '%Y-%m-%d').date()
+                    if rdv.date_rdv != filter_date:
+                        continue
+                except ValueError:
+                    pass
+            
+            # Filter by time
+            if parameters.get('time'):
+                if parameters['time'].lower() not in rdv.heure_rdv.lower():
+                    continue
+            
             results.append({
                 'id': rdv.id,
-                'patient_nom': rdv.patient.nom,
-                'patient_prenom': rdv.patient.prenom,
-                'patient_telephone': rdv.patient.telephone,
+                'patient_nom': patient.nom,
+                'patient_prenom': patient.prenom,
+                'patient_telephone': patient.telephone,
                 'date_rdv': rdv.date_rdv.isoformat() if rdv.date_rdv else None,
                 'heure_rdv': rdv.heure_rdv,
                 'motif': rdv.motif,
@@ -281,17 +294,20 @@ def get_today_appointments_ai():
     """Get today's appointments"""
     try:
         today = date.today()
-        appointments = db.session.query(RendezVous).join(Patient).filter(
-            RendezVous.date_rdv == today
-        ).all()
+        appointments = RendezVous.query.filter(RendezVous.date_rdv == today).all()
         
         results = []
         for rdv in appointments:
+            # Get patient info separately
+            patient = Patient.query.get(rdv.patient_id) if rdv.patient_id else None
+            if not patient:
+                continue
+                
             results.append({
                 'id': rdv.id,
-                'patient_nom': rdv.patient.nom,
-                'patient_prenom': rdv.patient.prenom,
-                'patient_telephone': rdv.patient.telephone,
+                'patient_nom': patient.nom,
+                'patient_prenom': patient.prenom,
+                'patient_telephone': patient.telephone,
                 'date_rdv': rdv.date_rdv.isoformat(),
                 'heure_rdv': rdv.heure_rdv,
                 'motif': rdv.motif,
@@ -318,15 +334,20 @@ def get_today_appointments_ai():
 def get_all_appointments_ai():
     """Get all appointments"""
     try:
-        appointments = db.session.query(RendezVous).join(Patient).all()
+        appointments = RendezVous.query.all()
         
         results = []
         for rdv in appointments:
+            # Get patient info separately
+            patient = Patient.query.get(rdv.patient_id) if rdv.patient_id else None
+            if not patient:
+                continue
+                
             results.append({
                 'id': rdv.id,
-                'patient_nom': rdv.patient.nom,
-                'patient_prenom': rdv.patient.prenom,
-                'patient_telephone': rdv.patient.telephone,
+                'patient_nom': patient.nom,
+                'patient_prenom': patient.prenom,
+                'patient_telephone': patient.telephone,
                 'date_rdv': rdv.date_rdv.isoformat() if rdv.date_rdv else None,
                 'heure_rdv': rdv.heure_rdv,
                 'motif': rdv.motif,
@@ -354,38 +375,61 @@ def confirm_appointment_ai(parameters):
     """Confirm an appointment"""
     try:
         # Find appointment to confirm
-        query = db.session.query(RendezVous).join(Patient)
+        appointments = RendezVous.query.filter(RendezVous.statut == 'planifié').all()
         
-        if parameters.get('time'):
-            query = query.filter(RendezVous.heure_rdv.ilike(f'%{parameters["time"]}%'))
-        
-        if parameters.get('patient_name'):
-            name_parts = parameters['patient_name'].split()
-            for part in name_parts:
-                query = query.filter(
-                    (Patient.nom.ilike(f'%{part}%')) | 
-                    (Patient.prenom.ilike(f'%{part}%'))
-                )
-        
-        appointment = query.filter(RendezVous.statut == 'planifié').first()
+        appointment = None
+        for rdv in appointments:
+            patient = Patient.query.get(rdv.patient_id) if rdv.patient_id else None
+            if not patient:
+                continue
+            
+            match = True
+            
+            if parameters.get('time'):
+                if parameters['time'].lower() not in rdv.heure_rdv.lower():
+                    match = False
+            
+            if parameters.get('patient_name') and match:
+                name_parts = parameters['patient_name'].split()
+                name_match = False
+                for part in name_parts:
+                    if (part.lower() in patient.nom.lower() or 
+                        part.lower() in patient.prenom.lower()):
+                        name_match = True
+                        break
+                if not name_match:
+                    match = False
+            
+            if match:
+                appointment = rdv
+                break
         
         if appointment:
+            patient = Patient.query.get(appointment.patient_id)
             appointment.statut = 'confirmé'
             db.session.commit()
             
-            return {
-                'action': 'confirm_appointment',
-                'success': True,
-                'message': f'Rendez-vous confirmé pour {appointment.patient.prenom} {appointment.patient.nom}',
-                'data': [{
-                    'id': appointment.id,
-                    'patient_nom': appointment.patient.nom,
-                    'patient_prenom': appointment.patient.prenom,
-                    'date_rdv': appointment.date_rdv.isoformat(),
-                    'heure_rdv': appointment.heure_rdv,
-                    'statut': appointment.statut
-                }]
-            }
+            if patient:
+                return {
+                    'action': 'confirm_appointment',
+                    'success': True,
+                    'message': f'Rendez-vous confirmé pour {patient.prenom} {patient.nom}',
+                    'data': [{
+                        'id': appointment.id,
+                        'patient_nom': patient.nom,
+                        'patient_prenom': patient.prenom,
+                        'date_rdv': appointment.date_rdv.isoformat(),
+                        'heure_rdv': appointment.heure_rdv,
+                        'statut': appointment.statut
+                    }]
+                }
+            else:
+                return {
+                    'action': 'confirm_appointment',
+                    'success': False,
+                    'message': 'Erreur: patient non trouvé',
+                    'data': []
+                }
         else:
             return {
                 'action': 'confirm_appointment',
@@ -415,15 +459,18 @@ def get_patient_info_ai(parameters):
             }
         
         name_parts = parameters['patient_name'].split()
-        query = db.session.query(Patient)
+        all_patients = Patient.query.all()
         
-        for part in name_parts:
-            query = query.filter(
-                (Patient.nom.ilike(f'%{part}%')) | 
-                (Patient.prenom.ilike(f'%{part}%'))
-            )
-        
-        patients = query.all()
+        patients = []
+        for patient in all_patients:
+            name_match = False
+            for part in name_parts:
+                if (part.lower() in patient.nom.lower() or 
+                    part.lower() in patient.prenom.lower()):
+                    name_match = True
+                    break
+            if name_match:
+                patients.append(patient)
         
         results = []
         for patient in patients:
@@ -541,24 +588,22 @@ def create_appointment():
         ).first()
         
         if not patient:
-            patient = Patient(
-                nom=data['patient_nom'],
-                prenom=data['patient_prenom'],
-                telephone=data.get('patient_telephone', ''),
-                email=data.get('patient_email', ''),
-                adresse=data.get('patient_adresse', '')
-            )
+            patient = Patient()
+            patient.nom = data['patient_nom']
+            patient.prenom = data['patient_prenom']
+            patient.telephone = data.get('patient_telephone', '')
+            patient.email = data.get('patient_email', '')
+            patient.adresse = data.get('patient_adresse', '')
             db.session.add(patient)
             db.session.flush()
         
         # Create appointment
-        appointment = RendezVous(
-            patient_id=patient.id,
-            date_rdv=datetime.strptime(data['date_rdv'], '%Y-%m-%d').date(),
-            heure_rdv=data['heure_rdv'],
-            motif=data.get('motif', ''),
-            statut='planifié'
-        )
+        appointment = RendezVous()
+        appointment.patient_id = patient.id
+        appointment.date_rdv = datetime.strptime(data['date_rdv'], '%Y-%m-%d').date()
+        appointment.heure_rdv = data['heure_rdv']
+        appointment.motif = data.get('motif', '')
+        appointment.statut = 'planifié'
         
         db.session.add(appointment)
         db.session.commit()
