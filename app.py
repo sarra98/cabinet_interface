@@ -78,32 +78,44 @@ def create_sample_data():
             appointments_data = [
                 {
                     'patient_id': 1,
-                    'date_rdv': date.today(),
-                    'heure_rdv': '09:00',
+                    'date_rdv': datetime.combine(date.today(), datetime.strptime('09:00', '%H:%M').time()),
                     'motif': 'Consultation générale',
-                    'statut': 'planifié'
+                    'statut': 'planifié',
+                    'medecin_id': 1
                 },
                 {
                     'patient_id': 2,
-                    'date_rdv': date.today(),
-                    'heure_rdv': '14:30',
+                    'date_rdv': datetime.combine(date.today(), datetime.strptime('14:30', '%H:%M').time()),
                     'motif': 'Suivi médical',
-                    'statut': 'confirmé'
+                    'statut': 'confirmé',
+                    'medecin_id': 1
                 },
                 {
                     'patient_id': 3,
-                    'date_rdv': date.today() + timedelta(days=1),
-                    'heure_rdv': '10:15',
+                    'date_rdv': datetime.combine(date.today() + timedelta(days=1), datetime.strptime('10:15', '%H:%M').time()),
                     'motif': 'Examen de routine',
-                    'statut': 'planifié'
+                    'statut': 'planifié',
+                    'medecin_id': 1
                 }
             ]
+            
+            # Create a default doctor if not exists
+            if not db.session.query(db.session.query(Patient).exists()).scalar():
+                from models import Medecin
+                medecin = Medecin()
+                medecin.nom = 'Docteur'
+                medecin.prenom = 'Martin'
+                medecin.specialite = 'Médecine générale'
+                medecin.telephone = '0123456789'
+                medecin.email = 'dr.martin@cabinet.com'
+                db.session.add(medecin)
+                db.session.commit()
             
             for rdv_data in appointments_data:
                 appointment = RendezVous()
                 appointment.patient_id = rdv_data['patient_id']
+                appointment.medecin_id = rdv_data['medecin_id']
                 appointment.date_rdv = rdv_data['date_rdv']
-                appointment.heure_rdv = rdv_data['heure_rdv']
                 appointment.motif = rdv_data['motif']
                 appointment.statut = rdv_data['statut']
                 db.session.add(appointment)
