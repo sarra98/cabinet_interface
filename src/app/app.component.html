@@ -87,17 +87,17 @@
 
 
 
-      <!-- Onglet Interface Visuelle -->
-      <mat-tab label="🖼️ Interface Visuelle">
+      <!-- Onglet Calendrier Interactif -->
+      <mat-tab label="📅 Calendrier Interactif">
         <div class="tab-content">
           <mat-card class="visual-card">
             <mat-card-header>
-              <mat-card-title>🖼️ Interface Visuelle</mat-card-title>
-              <mat-card-subtitle>Cliquez sur l'image pour voir les rendez-vous</mat-card-subtitle>
+              <mat-card-title>📅 Calendrier des Rendez-vous</mat-card-title>
+              <mat-card-subtitle>Cliquez sur l'image pour voir les rendez-vous d'aujourd'hui</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
               <div class="visual-interface">
-                <div class="image-container" (click)="showAppointmentsVisual()" [class.clicked]="visualMode">
+                <div class="image-container" (click)="loadTodayAppointments()" [class.clicked]="visualMode">
                   <svg width="200" height="200" viewBox="0 0 200 200" class="appointment-icon">
                     <!-- Calendar background -->
                     <rect x="20" y="40" width="160" height="140" fill="#3f51b5" rx="10"/>
@@ -124,7 +124,7 @@
                     <circle cx="150" cy="95" r="5" fill="white"/>
                     <rect x="145" y="105" width="10" height="10" fill="white" rx="2"/>
                   </svg>
-                  <p class="click-instruction">Cliquez pour voir les rendez-vous</p>
+                  <p class="click-instruction">Cliquez pour voir les rendez-vous d'aujourd'hui</p>
                 </div>
                 
                 <div *ngIf="loading" class="loading">

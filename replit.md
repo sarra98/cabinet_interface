@@ -45,6 +45,9 @@ Development environment: VS Code configuration and documentation requested.
 ✅ Clean search interface - only shows filtered results when searching by name, surname or phone
 ✅ Empty interface by default - no appointments shown until user searches
 ✅ Search instruction message when mat-card is empty
+✅ Renamed "Interface Visuelle" to "📅 Calendrier Interactif" for better user experience
+✅ Click on calendar image now shows today's appointments specifically
+✅ Updated visual interface with improved functionality and better naming
 
 ## Key Components
 

@@ -154,20 +154,29 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   loadTodayAppointments() {
     this.loading = true;
-    const today = new Date().toISOString().split('T')[0];
+    this.visualMode = true;
     
-    this.http.get<any>(`${this.apiUrl}/appointments`).subscribe({
+    this.http.get<{appointments: Appointment[], total: number}>(`${this.apiUrl}/appointments`).subscribe({
       next: (response) => {
-        // Filter appointments for today
-        this.todayAppointments = response.appointments.filter((appointment: Appointment) => {
-          return appointment.date_rdv === today;
+        // Filtrer les rendez-vous d'aujourd'hui
+        const today = new Date();
+        const todayStr = today.toISOString().split('T')[0]; // Format YYYY-MM-DD
+        
+        this.todayAppointments = response.appointments.filter(appointment => {
+          const appointmentDate = new Date(appointment.date_rdv).toISOString().split('T')[0];
+          return appointmentDate === todayStr;
         });
+        
+        // Mettre à jour les tableaux principaux aussi
+        this.appointments = response.appointments;
+        this.filteredAppointments = this.todayAppointments;
         this.loading = false;
       },
       error: (error) => {
-        console.error('Erreur chargement rendez-vous du jour:', error);
+        console.error('Erreur chargement rendez-vous:', error);
         this.loading = false;
       }
     });
   }
+
 }
