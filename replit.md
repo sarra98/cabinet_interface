@@ -7,6 +7,9 @@ This is a bilingual (French) medical secretary virtual assistant application tha
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Interface preference: Visual interface with clickable images instead of voice interface.
+Database preference: Use existing secretaire_medicale.db database with real data.
+Development environment: VS Code configuration and documentation requested.
 
 ## System Architecture
 
@@ -27,6 +30,16 @@ Preferred communication style: Simple, everyday language.
 - **Primary Database**: SQLite (development) with migration path to PostgreSQL
 - **Schema**: Three main entities - Patients, RendezVous (Appointments), and Medecins (Doctors)
 - **ORM Models**: Flask-SQLAlchemy models with relationships and cascade delete
+
+## Recent Changes (July 31, 2025)
+
+✅ Transformed voice interface to visual interface with clickable SVG calendar
+✅ Fixed backend database model errors (removed heure_rdv field conflicts)
+✅ Corrected proxy configuration (127.0.0.1:8000 instead of old IP)
+✅ Connected to existing secretaire_medicale.db with 22 real appointments
+✅ Added comprehensive VS Code configuration and documentation
+✅ Created interactive appointment display for today's appointments
+✅ Added modern CSS styling with gradients and animations
 
 ## Key Components
 

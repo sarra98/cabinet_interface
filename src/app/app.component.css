@@ -74,6 +74,136 @@
   color: white;
 }
 
+/* Styles pour l'interface visuelle */
+.visual-card {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.visual-interface {
+  text-align: center;
+  padding: 20px;
+}
+
+.image-container {
+  display: inline-block;
+  padding: 20px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 20px 0;
+}
+
+.image-container:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(63, 81, 181, 0.3);
+}
+
+.image-container.clicked {
+  transform: scale(0.95);
+  background: linear-gradient(135deg, #c8e6c9 0%, #dcedc1 100%);
+}
+
+.appointment-icon {
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+.click-instruction {
+  margin: 10px 0 0 0;
+  font-size: 1.1em;
+  color: #3f51b5;
+  font-weight: 500;
+}
+
+.visual-appointments {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.visual-appointments h3 {
+  color: #3f51b5;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.appointment-visual-card {
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.appointment-visual-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.appointment-visual-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.time-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #3f51b5;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.patient-info {
+  flex: 1;
+}
+
+.patient-info h4 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+  font-size: 1.1em;
+}
+
+.patient-info p {
+  margin: 2px 0;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
+  color: #666;
+}
+
+.no-appointments {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.no-appointments mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  color: #ccc;
+}
+
 /* Styles pour les cartes de rendez-vous */
 .appointments-card {
   border-radius: 10px;

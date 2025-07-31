@@ -27,8 +27,10 @@ export class AppComponent implements OnInit, AfterViewInit {
   loading = false;
   appointments: Appointment[] = [];
   filteredAppointments: Appointment[] = [];
+  todayAppointments: Appointment[] = [];
   searchTerm = '';
   currentTime = new Date();
+  visualMode = false;
   displayedColumns: string[] = ['date', 'time', 'patient', 'reason', 'status'];
   private recognition: any;
   private apiUrl = '/api';
@@ -136,5 +138,31 @@ export class AppComponent implements OnInit, AfterViewInit {
       case 'annulé': return 'warn';
       default: return '';
     }
+  }
+
+  showAppointmentsVisual() {
+    this.visualMode = !this.visualMode;
+    if (this.visualMode) {
+      this.loadTodayAppointments();
+    }
+  }
+
+  loadTodayAppointments() {
+    this.loading = true;
+    const today = new Date().toISOString().split('T')[0];
+    
+    this.http.get<any>(`${this.apiUrl}/appointments`).subscribe({
+      next: (response) => {
+        // Filter appointments for today
+        this.todayAppointments = response.appointments.filter((appointment: Appointment) => {
+          return appointment.date_rdv === today;
+        });
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Erreur chargement rendez-vous du jour:', error);
+        this.loading = false;
+      }
+    });
   }
 }

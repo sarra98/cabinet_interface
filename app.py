@@ -191,7 +191,8 @@ def search_appointments():
                 continue
                 
             # Search in patient names, date, time, and reason
-            searchable_text = f"{patient.nom} {patient.prenom} {rdv.motif} {rdv.heure_rdv}".lower()
+            heure_rdv = rdv.date_rdv.strftime('%H:%M') if rdv.date_rdv else ''
+            searchable_text = f"{patient.nom} {patient.prenom} {rdv.motif} {heure_rdv}".lower()
             
             if query_text in searchable_text:
                 results.append({
@@ -200,7 +201,7 @@ def search_appointments():
                     'patient_prenom': patient.prenom,
                     'patient_telephone': patient.telephone,
                     'date_rdv': rdv.date_rdv.isoformat() if rdv.date_rdv else None,
-                    'heure_rdv': rdv.heure_rdv,
+                    'heure_rdv': rdv.date_rdv.strftime('%H:%M') if rdv.date_rdv else None,
                     'motif': rdv.motif,
                     'statut': rdv.statut,
                     'created_at': rdv.created_at.isoformat() if rdv.created_at else None
@@ -626,7 +627,7 @@ def check_availability_ai(parameters):
             RendezVous.date_rdv == check_date
         ).all()
         
-        occupied_times = [rdv.heure_rdv for rdv in appointments]
+        occupied_times = [rdv.date_rdv.strftime('%H:%M') if rdv.date_rdv else '' for rdv in appointments]
         
         return {
             'action': 'check_availability',
@@ -696,8 +697,10 @@ def create_appointment():
         # Create appointment
         appointment = RendezVous()
         appointment.patient_id = patient.id
-        appointment.date_rdv = datetime.strptime(data['date_rdv'], '%Y-%m-%d').date()
-        appointment.heure_rdv = data['heure_rdv']
+        appointment.medecin_id = 1  # Default doctor
+        # Combine date and time
+        datetime_str = f"{data['date_rdv']} {data['heure_rdv']}"
+        appointment.date_rdv = datetime.strptime(datetime_str, '%Y-%m-%d %H:%M')
         appointment.motif = data.get('motif', '')
         appointment.statut = 'planifié'
         

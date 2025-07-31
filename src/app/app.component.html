@@ -90,42 +90,79 @@
         </div>
       </mat-tab>
 
-      <!-- Onglet Interface Vocale -->
-      <mat-tab label="🎤 Interface Vocale">
+      <!-- Onglet Interface Visuelle -->
+      <mat-tab label="🖼️ Interface Visuelle">
         <div class="tab-content">
-          <mat-card class="voice-card">
+          <mat-card class="visual-card">
             <mat-card-header>
-              <mat-card-title>🎤 Interface Vocale</mat-card-title>
-              <mat-card-subtitle>Demandez des informations sur les rendez-vous</mat-card-subtitle>
+              <mat-card-title>🖼️ Interface Visuelle</mat-card-title>
+              <mat-card-subtitle>Cliquez sur l'image pour voir les rendez-vous</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-              <div class="voice-controls">
-                <button mat-fab color="primary" 
-                        (click)="toggleListening()" 
-                        [disabled]="loading"
-                        [class.listening]="isListening">
-                  <mat-icon>{{ isListening ? 'mic' : 'mic_none' }}</mat-icon>
-                </button>
-                <p class="voice-status">
-                  {{ isListening ? 'Écoute en cours...' : 'Cliquez pour parler' }}
-                </p>
-              </div>
-              
-              <div *ngIf="transcription" class="transcription">
-                <strong>Vous avez dit :</strong> "{{ transcription }}"
-              </div>
-              
-              <div *ngIf="loading" class="loading">
-                <mat-spinner diameter="30"></mat-spinner>
-                <span>Traitement en cours...</span>
-              </div>
-              
-              <div *ngIf="aiResponse" class="ai-response">
-                <mat-card>
-                  <mat-card-content>
-                    {{ aiResponse }}
-                  </mat-card-content>
-                </mat-card>
+              <div class="visual-interface">
+                <div class="image-container" (click)="showAppointmentsVisual()" [class.clicked]="visualMode">
+                  <svg width="200" height="200" viewBox="0 0 200 200" class="appointment-icon">
+                    <!-- Calendar background -->
+                    <rect x="20" y="40" width="160" height="140" fill="#3f51b5" rx="10"/>
+                    <rect x="30" y="50" width="140" height="120" fill="white" rx="5"/>
+                    
+                    <!-- Calendar header -->
+                    <rect x="30" y="50" width="140" height="30" fill="#3f51b5" rx="5"/>
+                    <text x="100" y="70" text-anchor="middle" fill="white" font-size="12" font-weight="bold">RENDEZ-VOUS</text>
+                    
+                    <!-- Calendar grid -->
+                    <line x1="50" y1="90" x2="150" y2="90" stroke="#e0e0e0" stroke-width="1"/>
+                    <line x1="50" y1="110" x2="150" y2="110" stroke="#e0e0e0" stroke-width="1"/>
+                    <line x1="50" y1="130" x2="150" y2="130" stroke="#e0e0e0" stroke-width="1"/>
+                    <line x1="50" y1="150" x2="150" y2="150" stroke="#e0e0e0" stroke-width="1"/>
+                    
+                    <!-- Calendar entries -->
+                    <circle cx="60" cy="100" r="3" fill="#4caf50"/>
+                    <circle cx="80" cy="100" r="3" fill="#ff9800"/>
+                    <circle cx="60" cy="120" r="3" fill="#4caf50"/>
+                    <circle cx="100" cy="140" r="3" fill="#f44336"/>
+                    
+                    <!-- Doctor icon -->
+                    <circle cx="150" cy="100" r="15" fill="#2196f3"/>
+                    <circle cx="150" cy="95" r="5" fill="white"/>
+                    <rect x="145" y="105" width="10" height="10" fill="white" rx="2"/>
+                  </svg>
+                  <p class="click-instruction">Cliquez pour voir les rendez-vous</p>
+                </div>
+                
+                <div *ngIf="loading" class="loading">
+                  <mat-spinner diameter="30"></mat-spinner>
+                  <span>Chargement des rendez-vous...</span>
+                </div>
+                
+                <div *ngIf="visualMode && !loading" class="visual-appointments">
+                  <h3>📅 Rendez-vous du jour ({{ todayAppointments.length }})</h3>
+                  <div *ngIf="todayAppointments.length === 0" class="no-appointments">
+                    <mat-icon>event_busy</mat-icon>
+                    <p>Aucun rendez-vous aujourd'hui</p>
+                  </div>
+                  
+                  <mat-card *ngFor="let appointment of todayAppointments" class="appointment-visual-card">
+                    <mat-card-content>
+                      <div class="appointment-visual-info">
+                        <div class="time-badge">
+                          <mat-icon>schedule</mat-icon>
+                          {{ appointment.heure_rdv }}
+                        </div>
+                        <div class="patient-info">
+                          <h4>{{ appointment.patient_prenom }} {{ appointment.patient_nom }}</h4>
+                          <p>📞 {{ appointment.patient_telephone }}</p>
+                          <p>🏥 {{ appointment.motif }}</p>
+                        </div>
+                        <div class="status-badge">
+                          <mat-chip [color]="getStatusColor(appointment.statut)">
+                            {{ appointment.statut }}
+                          </mat-chip>
+                        </div>
+                      </div>
+                    </mat-card-content>
+                  </mat-card>
+                </div>
               </div>
             </mat-card-content>
           </mat-card>
