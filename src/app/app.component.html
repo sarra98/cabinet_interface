@@ -28,9 +28,6 @@
 
           <!-- Liste des rendez-vous -->
           <mat-card class="appointments-card">
-            <mat-card-header>
-              <mat-card-title>📅 Tous les Rendez-vous ({{ filteredAppointments.length }})</mat-card-title>
-            </mat-card-header>
             <mat-card-content>
               <div *ngIf="loading" class="loading-center">
                 <mat-spinner diameter="40"></mat-spinner>
