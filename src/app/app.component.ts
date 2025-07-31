@@ -124,10 +124,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
   }
 
-  onAppointmentCreated() {
-    // Rafraîchir la liste des rendez-vous après création
-    this.loadAppointments();
-  }
+
 
   getStatusColor(status: string): string {
     switch (status.toLowerCase()) {
