@@ -39,7 +39,8 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.initSpeechRecognition();
-    this.loadAppointments();
+    // Ne pas charger automatiquement les rendez-vous
+    // this.loadAppointments();
   }
 
   initSpeechRecognition() {
@@ -93,7 +94,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.http.get<{appointments: Appointment[], total: number}>(`${this.apiUrl}/appointments`).subscribe({
       next: (response) => {
         this.appointments = response.appointments;
-        this.filteredAppointments = response.appointments;
+        // Ne pas afficher automatiquement tous les rendez-vous
+        this.filteredAppointments = [];
         this.loading = false;
       },
       error: (error) => {
@@ -112,8 +114,14 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   filterAppointments() {
     if (!this.searchTerm.trim()) {
-      this.filteredAppointments = this.appointments;
+      // Si pas de recherche, ne rien afficher
+      this.filteredAppointments = [];
     } else {
+      // Charger les données si pas encore fait
+      if (this.appointments.length === 0) {
+        this.loadAppointments();
+      }
+      
       const term = this.searchTerm.toLowerCase();
       this.filteredAppointments = this.appointments.filter(appointment =>
         appointment.patient_nom.toLowerCase().includes(term) ||

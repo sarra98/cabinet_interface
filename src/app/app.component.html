@@ -34,9 +34,14 @@
                 <p>Chargement des rendez-vous...</p>
               </div>
 
-              <div *ngIf="!loading && filteredAppointments.length === 0" class="no-appointments">
+              <div *ngIf="!loading && searchTerm.trim() && filteredAppointments.length === 0" class="no-appointments">
                 <mat-icon>event_busy</mat-icon>
-                <p>Aucun rendez-vous trouvé</p>
+                <p>Aucun rendez-vous trouvé pour "{{ searchTerm }}"</p>
+              </div>
+              
+              <div *ngIf="!loading && !searchTerm.trim()" class="search-instruction">
+                <mat-icon>search</mat-icon>
+                <p>Tapez un nom, prénom ou téléphone pour rechercher</p>
               </div>
 
               <table mat-table [dataSource]="filteredAppointments" class="appointments-table" *ngIf="!loading && filteredAppointments.length > 0">

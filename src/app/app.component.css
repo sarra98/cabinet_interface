@@ -204,6 +204,20 @@
   color: #ccc;
 }
 
+.search-instruction {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.search-instruction mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  color: #ddd;
+}
+
 /* Styles pour les cartes de rendez-vous */
 .appointments-card {
   border-radius: 10px;

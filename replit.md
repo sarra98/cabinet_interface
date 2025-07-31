@@ -43,6 +43,8 @@ Development environment: VS Code configuration and documentation requested.
 ✅ Removed "Nouveau Rendez-vous" tab to simplify interface
 ✅ Removed appointment count display from mat-card header for cleaner interface
 ✅ Clean search interface - only shows filtered results when searching by name, surname or phone
+✅ Empty interface by default - no appointments shown until user searches
+✅ Search instruction message when mat-card is empty
 
 ## Key Components
 
