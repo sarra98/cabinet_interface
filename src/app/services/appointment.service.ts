@@ -48,7 +48,13 @@ export class AppointmentService {
     });
   }
 
-  searchAppointments(query: string): Observable<{appointments: Appointment[], total: number}> {
-    return this.http.get<{appointments: Appointment[], total: number}>(`${this.apiUrl}/appointments/search?q=${encodeURIComponent(query)}`);
+  // Recherche POST par nom, prénom ou téléphone
+  searchAppointments(nom: string, prenom: string, telephone: string): Observable<{appointments: Appointment[], total: number}> {
+    return this.http.post<{appointments: Appointment[], total: number}>(`${this.apiUrl}/appointments/search`, { nom, prenom, telephone });
+  }
+
+  // Récupérer le calendrier interactif (noms par jour hors dimanche)
+  getCalendarAppointments(): Observable<{[date: string]: string[]}> {
+    return this.http.get<{[date: string]: string[]}>(`${this.apiUrl}/appointments/calendar`);
   }
 }

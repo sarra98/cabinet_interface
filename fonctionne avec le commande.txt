@@ -1,0 +1,4 @@
+npx ng serve --proxy-config proxy.conf.json  
+python app.py 
+
+chaque commade dans une cmd bash

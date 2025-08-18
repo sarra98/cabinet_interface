@@ -1,4 +1,20 @@
 <div class="appointment-list-container">
+  <form class="search-form" (ngSubmit)="searchAppointments()">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom</mat-label>
+      <input matInput [(ngModel)]="nom" name="nom" placeholder="Nom du patient">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Prénom</mat-label>
+      <input matInput [(ngModel)]="prenom" name="prenom" placeholder="Prénom du patient">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Téléphone</mat-label>
+      <input matInput [(ngModel)]="telephone" name="telephone" placeholder="Téléphone du patient">
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit">Rechercher</button>
+    <button mat-button type="button" (click)="loadAppointments()">Réinitialiser</button>
+  </form>
   <mat-card class="appointments-card">
     <mat-card-header>
       <mat-card-title>
