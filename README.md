@@ -228,3 +228,4 @@ Pour toute question ou problème :
 
 Projet de démonstration - Usage éducatif et professionnel autorisé.# cabinet_interface
 # cabinet_medica
+# cabinet_medica
