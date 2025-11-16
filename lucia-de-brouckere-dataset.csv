@@ -1,0 +1,74 @@
+SECTION,FIELD,VALUE
+Personal Information,Full Name,"Lucia Florence Charlotte de Brouckère"
+Personal Information,Birth Date,1904-07-04
+Personal Information,Birth Place,"Brussels, Belgium"
+Personal Information,Death Date,1982-09-16
+Personal Information,Death Place,"Brussels, Belgium"
+Personal Information,Nationality,Belgian
+Personal Information,Field,"Physical Chemistry, Thermodynamics"
+Personal Information,Institutions,"Université Libre de Bruxelles (ULB)"
+
+CATEGORY,YEAR,EVENT
+Education,1914,"Started studies at Athénée Royal d'Ixelles"
+Education,1922,"Graduated with distinction in Greek-Latin"
+Education,1926,"Obtained degree in Physical Sciences and Chemistry from ULB"
+Education,1927,"Awarded Prix Stas for her thesis"
+Education,1929,"Completed doctorate in Physical Sciences"
+Career,1926,"Began research at ULB Chemistry Institute"
+Career,1930,"First woman to teach in Belgian Faculty of Sciences (temporary)"
+Career,1932,"Continued teaching at Faculty of Sciences"
+Career,1937,"Became first Belgian woman lecturer (chargée de cours)"
+Career,1941,"Promoted to extraordinary professor"
+Career,1945,"First woman full professor in Belgian Faculty of Sciences"
+Career,1951,"Appointed to chair of General and Physical Chemistry"
+Career,1953,"Awarded Prix Wetrems by Royal Academy of Belgium"
+Career,1960,"First woman Dean of Sciences at ULB"
+Career,1962,"Completed term as Dean"
+Career,1969,"Retired from ULB"
+Career,1969,"Named Professor Emeritus"
+Career,1974,"Continued research and mentoring after retirement"
+Career,1982,"Passed away in Brussels"
+
+RESEARCH_AREA,DESCRIPTION
+"Physical Chemistry","Primary field of research and teaching"
+"Thermodynamics","Specialized in thermodynamic studies"
+"Chemical Kinetics","Research on reaction rates and mechanisms"
+"Electrochemistry","Studies in electrochemical processes"
+"Molecular Structure","Investigation of molecular properties"
+"Chemical Education","Development of chemistry pedagogy"
+
+YEAR,TITLE,TYPE
+1927,"Thesis on Physical Chemistry (Prix Stas winner)",Thesis
+1929,"Doctoral dissertation in Physical Sciences",Dissertation
+1930-1982,"Numerous scientific papers on physical chemistry and thermodynamics",Research Papers
+
+ACTIVISM_AREA,DESCRIPTION
+"Women's Rights","Active advocate for women in science and education"
+"Anti-Fascism","Opposed fascist movements in 1930s Belgium"
+"Academic Freedom","Defended free inquiry and scientific independence"
+"Student Support","Mentored numerous students, especially women"
+"University Reform","Worked on modernizing science education"
+"Professional Equality","Fought for equal opportunities in academia"
+"Scientific Community","Built networks for women scientists"
+"Public Education","Promoted science literacy and education"
+
+LEGACY_ITEM,DESCRIPTION
+"Lucia de Brouckère Prize","Annual award by Belgian government for women in STEM"
+"ULB Building","Campus building named in her honor"
+"Supercomputer","ULB supercomputer named 'Lucia'"
+"Role Model","Inspiration for generations of women scientists"
+"Academic Pioneer","Broke multiple glass ceilings in Belgian academia"
+"Scientific Contributions","Lasting impact on physical chemistry research"
+"Educational Reform","Modernized chemistry curriculum at ULB"
+
+HISTORICAL_SIGNIFICANCE
+"First woman to teach in Belgian Faculty of Sciences (1930-1932)"
+"First Belgian woman university lecturer (1937)"
+"First woman full professor in Belgian Faculty of Sciences (1945)"
+"First woman Dean of Sciences at ULB (1960-1962)"
+"Pioneer for women's access to higher education in Belgium"
+"Active during critical period (WWI, WWII, post-war reconstruction)"
+"Challenged gender barriers in male-dominated scientific field"
+"Contributed to Belgium's scientific reputation internationally"
+"Mentored and inspired future generations of scientists"
+"Symbol of perseverance and excellence in academia"
